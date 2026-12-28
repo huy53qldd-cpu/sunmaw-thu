@@ -22,12 +22,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;tou
 <div id="cho"><div id="chu">Đang tải Sunmaw</div><div id="thanh"><div id="day"></div></div></div>
 <script>/* Tắt JSPI: Unity báo lỗi mỗi lần chạm trên trình duyệt có tính năng này; không có thì Unity tự dùng đường dự phòng */
 try{WebAssembly.promising=undefined;WebAssembly.Suspending=undefined}catch(e){}</script>
-<script src="Build/9c0c818201b98bba458d9d928ce23378.loader.js"></script>
+<script src="Build/533d49eb97dcf5b6dbdce811cdeecc4c.loader.js"></script>
 <script>
 var cho=document.getElementById('cho'),chu=document.getElementById('chu');
 function bao(t){cho.style.display='flex';chu.textContent=t}
 createUnityInstance(document.getElementById('unity-canvas'),{
-  dataUrl:'Build/dcb393298068686aa3c10faedb8a9c9b.data',frameworkUrl:'Build/894436b4845fe0255ac5c441689b944e.framework.js',codeUrl:'Build/63245f0eed0dc193f60bd47a5a3d6366.wasm',
+  dataUrl:'Build/7da42dddf599007639135b6bce1a6a67.data',frameworkUrl:'Build/894436b4845fe0255ac5c441689b944e.framework.js',codeUrl:'Build/09bfd8349357f0af77ceb12ee92f44ed.wasm',
   streamingAssetsUrl:'StreamingAssets',companyName:'Sunmaw',productName:'Sunmaw',productVersion:'0.1',
   devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:function(t,k){if(k==='error')bao(t)}
