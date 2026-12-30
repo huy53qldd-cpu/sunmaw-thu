@@ -22,16 +22,22 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;tou
 <div id="cho"><div id="chu">Đang tải Sunmaw</div><div id="thanh"><div id="day"></div></div></div>
 <script>/* Tắt JSPI: Unity báo lỗi mỗi lần chạm trên trình duyệt có tính năng này; không có thì Unity tự dùng đường dự phòng */
 try{WebAssembly.promising=undefined;WebAssembly.Suspending=undefined}catch(e){}</script>
-<script src="Build/2b68260279a9d7bd917ae37dd49c275b.loader.js"></script>
+<script src="Build/dcaa1e158c87021511c53abf96f50f23.loader.js"></script>
 <script>
 var cho=document.getElementById('cho'),chu=document.getElementById('chu');
 function bao(t){cho.style.display='flex';chu.textContent=t}
-createUnityInstance(document.getElementById('unity-canvas'),{
-  dataUrl:'Build/0e00cf86de6ab2b36c06901a7a4531e0.data',frameworkUrl:'Build/7d13ab1bfde0e3e14fe617ee89accbb9.framework.js',codeUrl:'Build/784b137579f11f95130df885ac486fba.wasm',
+/* ghép các khúc dữ liệu */
+function tai(ds,tong){var xong=0,day=document.getElementById('day');return (window.caches?caches.open('sunmaw').catch(function(){return null}):Promise.resolve(null)).then(function(kho){
+  if(kho)kho.keys().then(function(k){k.forEach(function(q){if(!ds.some(function(u){return q.url.endsWith(u)}))kho.delete(q)})}).catch(function(){});
+  function mot(u,lan){return (kho?kho.match(u):Promise.resolve(null)).then(function(co){if(co)return co.blob().then(function(b){xong+=b.size;return b});var dem=0;
+    return fetch(u).then(function(r){if(!r.ok)throw new Error('lỗi tải '+r.status);var doc=r.body.getReader(),m=[];return (function tiep(){return doc.read().then(function(o){if(o.done)return new Blob(m);m.push(o.value);dem+=o.value.length;xong+=o.value.length;day.style.width=Math.round(85*xong/tong)+'%';return tiep()})})()}).then(function(b){return kho?kho.put(u,new Response(b)).catch(function(){}).then(function(){return b}):b}).catch(function(e){xong-=dem;if(lan<2)return mot(u,lan+1);throw e})})}
+  return Promise.all(ds.map(function(u){return mot(u,0)}))}).then(function(bs){var b=new Blob(bs);if(b.size!==tong)throw new Error('dữ liệu tải thiếu');return URL.createObjectURL(b)})}
+tai(['Build/ef52450b35bf442afd8939f41b5b0305.p0.bin','Build/ef52450b35bf442afd8939f41b5b0305.p1.bin','Build/ef52450b35bf442afd8939f41b5b0305.p2.bin'],115775251).then(function(duLieu){return createUnityInstance(document.getElementById('unity-canvas'),{
+  dataUrl:duLieu,frameworkUrl:'Build/7d13ab1bfde0e3e14fe617ee89accbb9.framework.js',codeUrl:'Build/fce747af23037cb663d407e245ec8af5.wasm',
   streamingAssetsUrl:'StreamingAssets',companyName:'Sunmaw',productName:'Sunmaw',productVersion:'0.1',
   devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:function(t,k){if(k==='error')bao(t)}
-},function(p){document.getElementById('day').style.width=Math.round(p*100)+'%'}).then(function(u){window.sunmaw=u;cho.style.display='none'}).catch(function(e){bao('Không mở được game: '+e)});
+},function(p){document.getElementById('day').style.width=Math.round(85+p*15)+'%'}).then(function(u){URL.revokeObjectURL(duLieu);return u})}).then(function(u){window.sunmaw=u;cho.style.display='none'}).catch(function(e){bao('Không mở được game: '+e)});
 document.addEventListener('gesturestart',function(e){e.preventDefault()});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 </script>
