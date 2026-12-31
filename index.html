@@ -47,7 +47,7 @@ function ghep(ds,tong){
           function(e){if(++lan>2)throw e;doc=null;boQua=trongKhuc;var u=ds[i];return (kho?kho.delete(u):Promise.resolve()).catch(function(){}).then(tiep)})}
         return Promise.resolve(tiep()).catch(function(e){loiDau=loiDau||e;throw e})}});
       return new Response(dong,{headers:{'Content-Length':String(tong),'Content-Type':'application/octet-stream'}})})}}
-ghep(['Build/2e2da43ecdeb2f2047f7472a6eee4f07.p0.bin','Build/2e2da43ecdeb2f2047f7472a6eee4f07.p1.bin','Build/2e2da43ecdeb2f2047f7472a6eee4f07.p2.bin'],115775283);
+ghep(['Build/0c418f1caea4f1b902ad61e0d028577d.p0.bin','Build/0c418f1caea4f1b902ad61e0d028577d.p1.bin','Build/0c418f1caea4f1b902ad61e0d028577d.p2.bin'],115775283);
 createUnityInstance(document.getElementById('unity-canvas'),{
   dataUrl:'du-lieu-ghep',cacheControl:function(){return 'no-store'},frameworkUrl:'Build/7d13ab1bfde0e3e14fe617ee89accbb9.framework.js',codeUrl:'Build/fce747af23037cb663d407e245ec8af5.wasm',
   streamingAssetsUrl:'StreamingAssets',companyName:'Sunmaw',productName:'Sunmaw',productVersion:'0.1',
