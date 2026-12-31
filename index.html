@@ -22,7 +22,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;tou
 <div id="cho"><div id="chu">Đang tải Sunmaw</div><div id="thanh"><div id="day"></div></div></div>
 <script>/* Tắt JSPI: Unity báo lỗi mỗi lần chạm trên trình duyệt có tính năng này; không có thì Unity tự dùng đường dự phòng */
 try{WebAssembly.promising=undefined;WebAssembly.Suspending=undefined}catch(e){}</script>
-<script src="Build/f8d48dc481dfd7c09cce9e52cccff1ea.loader.js"></script>
+<script src="Build/d3931e359b007612843b0d32e51fda64.loader.js"></script>
 <script>
 var cho=document.getElementById('cho'),chu=document.getElementById('chu');
 function bao(t){cho.style.display='flex';chu.textContent=t}
@@ -47,9 +47,9 @@ function ghep(ds,tong){
           function(e){if(++lan>2)throw e;doc=null;boQua=trongKhuc;var u=ds[i];return (kho?kho.delete(u):Promise.resolve()).catch(function(){}).then(tiep)})}
         return Promise.resolve(tiep()).catch(function(e){loiDau=loiDau||e;throw e})}});
       return new Response(dong,{headers:{'Content-Length':String(tong),'Content-Type':'application/octet-stream'}})})}}
-ghep(['Build/635f7b20f92e3a114a034f3f4f2795a6.p0.bin','Build/635f7b20f92e3a114a034f3f4f2795a6.p1.bin','Build/635f7b20f92e3a114a034f3f4f2795a6.p2.bin'],115545923);
+ghep(['Build/1525a6d2e0a32940b3925d525acba6c5.p0.bin','Build/1525a6d2e0a32940b3925d525acba6c5.p1.bin','Build/1525a6d2e0a32940b3925d525acba6c5.p2.bin'],115545951);
 createUnityInstance(document.getElementById('unity-canvas'),{
-  dataUrl:'du-lieu-ghep',cacheControl:function(){return 'no-store'},frameworkUrl:'Build/7d13ab1bfde0e3e14fe617ee89accbb9.framework.js',codeUrl:'Build/c1a2dea4a6ec12929fd2351a30b8f26a.wasm',
+  dataUrl:'du-lieu-ghep',cacheControl:function(){return 'no-store'},frameworkUrl:'Build/7d13ab1bfde0e3e14fe617ee89accbb9.framework.js',codeUrl:'Build/3d92fb954bf12811c70b233e9850da63.wasm',
   streamingAssetsUrl:'StreamingAssets',companyName:'Sunmaw',productName:'Sunmaw',productVersion:'0.1',
   devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:function(t,k){if(k==='error'){loiDau=loiDau||t;bao(t)}}
