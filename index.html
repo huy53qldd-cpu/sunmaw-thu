@@ -22,7 +22,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;tou
 <div id="cho"><div id="chu">Đang tải Sunmaw</div><div id="thanh"><div id="day"></div></div></div>
 <script>/* Tắt JSPI: Unity báo lỗi mỗi lần chạm trên trình duyệt có tính năng này; không có thì Unity tự dùng đường dự phòng */
 try{WebAssembly.promising=undefined;WebAssembly.Suspending=undefined}catch(e){}</script>
-<script src="Build/d3931e359b007612843b0d32e51fda64.loader.js"></script>
+<script src="Build/adc87f022f95a47da1877a4b3fa10aa2.loader.js"></script>
 <script>
 var cho=document.getElementById('cho'),chu=document.getElementById('chu');
 function bao(t){cho.style.display='flex';chu.textContent=t}
@@ -47,11 +47,11 @@ function ghep(ds,tong){
           function(e){if(++lan>2)throw e;doc=null;boQua=trongKhuc;var u=ds[i];return (kho?kho.delete(u):Promise.resolve()).catch(function(){}).then(tiep)})}
         return Promise.resolve(tiep()).catch(function(e){loiDau=loiDau||e;throw e})}});
       return new Response(dong,{headers:{'Content-Length':String(tong),'Content-Type':'application/octet-stream'}})})}}
-ghep(['Build/1525a6d2e0a32940b3925d525acba6c5.p0.bin','Build/1525a6d2e0a32940b3925d525acba6c5.p1.bin','Build/1525a6d2e0a32940b3925d525acba6c5.p2.bin'],115545951);
+ghep(['Build/ad8f1683de1fd60ac47be448b539e4bf.p0.bin','Build/ad8f1683de1fd60ac47be448b539e4bf.p1.bin','Build/ad8f1683de1fd60ac47be448b539e4bf.p2.bin'],115472539);
 createUnityInstance(document.getElementById('unity-canvas'),{
-  dataUrl:'du-lieu-ghep',cacheControl:function(){return 'no-store'},frameworkUrl:'Build/7d13ab1bfde0e3e14fe617ee89accbb9.framework.js',codeUrl:'Build/3d92fb954bf12811c70b233e9850da63.wasm',
+  dataUrl:'du-lieu-ghep',cacheControl:function(){return 'no-store'},frameworkUrl:'Build/23aa6f250f1bb850ebedff1b96b2e6c6.framework.js',codeUrl:'Build/d801bf2d6382564e48af30a2486c6367.wasm',
   streamingAssetsUrl:'StreamingAssets',companyName:'Sunmaw',productName:'Sunmaw',productVersion:'0.1',
-  devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
+  devicePixelRatio:Math.min(window.devicePixelRatio||1,2),autoSyncPersistentDataPath:true,
   showBanner:function(t,k){if(k==='error'){loiDau=loiDau||t;bao(t)}}
 },function(p){document.getElementById('day').style.width=Math.round(p*100)+'%'}).then(function(u){window.sunmaw=u;cho.style.display='none'}).catch(function(e){bao('Không mở được game: '+(loiDau?loiDau+' | ':'')+e)});
 document.addEventListener('gesturestart',function(e){e.preventDefault()});
